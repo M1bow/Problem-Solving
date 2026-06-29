@@ -11,10 +11,9 @@ int main()
     sort(v.begin(),v.end());
     while(q--){
         ll x; cin>>x;
-        ll left =0, right=n;
-        while(left<right){
+        ll left =0, right=n-1;
+        while(left<=right){
             ll mid = (left + right)/2;
-            cout<<mid<<endl;
             if(v[mid]==x){
                 cout<<"found";
                 goto end;

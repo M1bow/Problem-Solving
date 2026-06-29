@@ -6,22 +6,18 @@ int main()
 {
 
     ll n,q; cin>>n>>q;
-    vector <ll> v(n);
-    vector <ll> sum(n);
+    vector <ll> sum(n+1,0);
 
-    for(int i=0;i<n;i++){
-        cin>>v[i];
-        sum[i]=(i>0)? v[i]+sum[i-1] : v[i];
+    for(int i=1;i<=n;i++){
+        ll x;cin>>x;
+        sum[i]=sum[i-1]+x;
     }
     while(q--){
         ll l,r;
         cin>>l>>r;
-        l--;r--;
         
-        cout<<( (l>0)? sum[r]-sum[l-1] : sum[r])<<endl;
+        cout<<sum[r]-sum[l-1]<<endl;
     }
-
-
     return 0;
 }
 // 6 3 
